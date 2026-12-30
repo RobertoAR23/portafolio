@@ -1,0 +1,137 @@
+{
+    "langCode": "en",
+    "header": {
+        "home": "Home",
+        "about": "About me",
+        "projects": "Projects",
+        "contact": "Contact",
+        "tooltip": {
+            "toggleLang": "Change language",
+            "toggleTheme": "Toggle theme",
+            "pinHeader": "Pin header to keep navigation visible while scrolling",
+            "unpinHeader": "Unpin header so navigation returns to its normal position"
+        },
+        "menu": "Menu"
+    },
+    "home": {
+        "menu": {
+            "label": "Portfolio navigation",
+            "previous": "Previous section",
+            "next": "Next section",
+            "instruction": "Use the arrows to explore"
+        },
+        "title": "Hi, I'm Roberto",
+        "desc": "I build web applications that simplify operations, organize information, and turn data into decisions. I connect easy-to-use interfaces with APIs and business logic.",
+        "hero": {
+            "role": "Full-stack web developer",
+            "location": "Mexico City, Mexico",
+            "primaryAction": "Download CV",
+            "secondaryAction": "Contact me",
+            "actionsLabel": "Primary actions"
+        },
+        "about": {
+            "kicker": "Profile",
+            "title": "I build web products with intent",
+            "body": "I'm a full-stack developer: I work on the frontend with React, Angular, React Native and TypeScript, and on the backend with Node.js, NestJS, Express and PHP. I get involved from requirements to working delivery, making sure every screen solves a concrete business task.",
+            "focus": [
+                "Login, authentication and role-based permissions",
+                "Dashboards, reports and data visualization",
+                "REST API and third-party service integrations",
+                "Online payments and payment status tracking",
+                "PDF, Excel and CSV document exports",
+                "Ordering, inventory and sales management systems",
+                "Maps and geolocation",
+                "Android mobile apps with React Native",
+                "SQL and NoSQL databases",
+                "Validation, error handling and unit testing"
+            ],
+            "skillsTitle": "What I can build"
+        },
+        "tech": {
+            "title": "Technologies"
+        },
+        "projects": {
+            "kicker": "Quest log",
+            "title": "Projects",
+            "visit": "Visit site",
+            "items": {
+                "kukulcan": {
+                    "status": "Live · Collaboration",
+                    "title": "Ediciones Kukulcán",
+                    "body": "Public website and online catalog for a publisher, featuring its books and authors. I contributed design and content adjustments."
+                },
+                "sneacare": {
+                    "status": "Mobile app · Miami, USA",
+                    "title": "SneaCare",
+                    "body": "App for a sneaker cleaning service with pickup and delivery. As part of a team, I worked on the cart, addresses, card payments and Google sign-in.",
+                    "stack": "React Native · Expo · Firebase · Square"
+                },
+                "grupoEditorial": {
+                    "status": "Live",
+                    "title": "Grupo Editorial Mx",
+                    "body": "Online catalog of high school textbooks, organized by school system, with sample units to download."
+                },
+                "cuanto": {
+                    "status": "In development · Android",
+                    "title": "Cuánto",
+                    "body": "My own app that automatically measures trips, rest and spending. History stays on the phone, with no accounts or backend.",
+                    "stack": "Kotlin · Jetpack Compose · Room"
+                }
+            }
+        },
+        "contact": {
+            "kicker": "Next quest",
+            "title": "Let's talk",
+            "body": "Have a project or an opening? Download my CV or reach out through whichever channel you prefer.",
+            "cv": {
+                "label": "Scroll",
+                "action": "Download CV",
+                "value": "PDF · Full Stack Developer"
+            },
+            "email": {
+                "label": "Email",
+                "action": "Send an email"
+            },
+            "github": {
+                "label": "Repositories",
+                "action": "View GitHub"
+            },
+            "linkedin": {
+                "label": "Profile",
+                "action": "View LinkedIn"
+            },
+            "status": {
+                "title": "Adventurer status",
+                "available": "Available for new quests",
+                "rows": [
+                    {
+                        "label": "Work mode",
+                        "value": "Remote · Hybrid · Freelance"
+                    },
+                    {
+                        "label": "Time zone",
+                        "value": "Mexico City (UTC-6)"
+                    },
+                    {
+                        "label": "Languages",
+                        "value": "Native Spanish · English B2"
+                    },
+                    {
+                        "label": "Education",
+                        "value": "Mechatronics Engineering (UVM) · Full Stack Web Developer (Henry)"
+                    }
+                ],
+                "copy": "Copy email",
+                "copied": "Hey! Email copied",
+                "copyError": "Couldn't copy. My email is:"
+            }
+        }
+    },
+    "footer": {
+        "location": "Mexico City, Mexico",
+        "email": "Send an email",
+        "github": "View GitHub profile",
+        "linkedin": "View LinkedIn profile",
+        "cv": "Download CV"
+    }
+}

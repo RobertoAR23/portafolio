@@ -1,0 +1,137 @@
+{
+    "langCode": "es",
+    "header": {
+        "home": "Inicio",
+        "about": "Sobre mí",
+        "projects": "Proyectos",
+        "contact": "Contacto",
+        "tooltip": {
+            "toggleLang": "Cambiar idioma",
+            "toggleTheme": "Cambiar tema",
+            "pinHeader": "Anclar header para mantener la navegación visible al bajar",
+            "unpinHeader": "Soltar header para que la navegación vuelva a su lugar"
+        },
+        "menu": "Menú"
+    },
+    "home": {
+        "menu": {
+            "label": "Navegación del portafolio",
+            "previous": "Sección anterior",
+            "next": "Sección siguiente",
+            "instruction": "Usa las flechas para explorar"
+        },
+        "title": "Hola, soy Roberto",
+        "desc": "Desarrollo aplicaciones web para simplificar procesos operativos, organizar información y convertir datos en decisiones. Conecto interfaces fáciles de usar con APIs y lógica de negocio.",
+        "hero": {
+            "role": "Desarrollador web full stack",
+            "location": "Ciudad de México, México",
+            "primaryAction": "Descargar CV",
+            "secondaryAction": "Contáctame",
+            "actionsLabel": "Acciones principales"
+        },
+        "about": {
+            "kicker": "Perfil",
+            "title": "Construyo productos web con intención",
+            "body": "Soy desarrollador full stack: trabajo en el frontend con React, Angular, React Native y TypeScript, y en el backend con Node.js, NestJS, Express y PHP. Me involucro desde los requerimientos hasta la entrega funcional, cuidando que cada pantalla resuelva una tarea concreta del negocio.",
+            "focus": [
+                "Inicio de sesión, autenticación y permisos por rol",
+                "Dashboards, reportes y visualización de datos",
+                "Integración de APIs REST y servicios externos",
+                "Pagos en línea y seguimiento de estados de pago",
+                "Exportación de documentos PDF, Excel y CSV",
+                "Sistemas de pedidos, inventario y gestión comercial",
+                "Mapas y geolocalización",
+                "Apps móviles Android con React Native",
+                "Bases de datos SQL y NoSQL",
+                "Validaciones, manejo de errores y pruebas unitarias"
+            ],
+            "skillsTitle": "Lo que sé construir"
+        },
+        "tech": {
+            "title": "Tecnologías"
+        },
+        "projects": {
+            "kicker": "Bitácora de misiones",
+            "title": "Proyectos",
+            "visit": "Visitar sitio",
+            "items": {
+                "kukulcan": {
+                    "status": "En línea · En colaboración",
+                    "title": "Ediciones Kukulcán",
+                    "body": "Sitio público y catálogo en línea de una editorial, con sus libros y autores. Participé en ajustes de diseño y contenido."
+                },
+                "sneacare": {
+                    "status": "App móvil · Miami, EE. UU.",
+                    "title": "SneaCare",
+                    "body": "App de un servicio de limpieza de tenis con recolección y entrega. En equipo, trabajé en carrito, direcciones, pagos con tarjeta y acceso con Google.",
+                    "stack": "React Native · Expo · Firebase · Square"
+                },
+                "grupoEditorial": {
+                    "status": "En línea",
+                    "title": "Grupo Editorial Mx",
+                    "body": "Catálogo en línea de libros para bachillerato, organizado por subsistema y con unidades de muestra para descargar."
+                },
+                "cuanto": {
+                    "status": "En desarrollo · Android",
+                    "title": "Cuánto",
+                    "body": "App propia que mide trayectos, descanso y gastos de forma automática. El historial se guarda en el teléfono, sin cuentas ni backend.",
+                    "stack": "Kotlin · Jetpack Compose · Room"
+                }
+            }
+        },
+        "contact": {
+            "kicker": "Siguiente misión",
+            "title": "Hablemos",
+            "body": "¿Tienes un proyecto o una vacante? Descarga mi CV o escríbeme por el canal que prefieras.",
+            "cv": {
+                "label": "Pergamino",
+                "action": "Descargar CV",
+                "value": "PDF · Full Stack Developer"
+            },
+            "email": {
+                "label": "Correo",
+                "action": "Enviar correo"
+            },
+            "github": {
+                "label": "Repositorios",
+                "action": "Ver GitHub"
+            },
+            "linkedin": {
+                "label": "Perfil",
+                "action": "Ver LinkedIn"
+            },
+            "status": {
+                "title": "Estado del aventurero",
+                "available": "Disponible para nuevas misiones",
+                "rows": [
+                    {
+                        "label": "Modalidad",
+                        "value": "Remoto · Híbrido · Freelance"
+                    },
+                    {
+                        "label": "Zona horaria",
+                        "value": "Ciudad de México (UTC-6)"
+                    },
+                    {
+                        "label": "Idiomas",
+                        "value": "Español nativo · Inglés B2"
+                    },
+                    {
+                        "label": "Formación",
+                        "value": "Ing. Mecatrónica (UVM) · Full Stack Web Developer (Henry)"
+                    }
+                ],
+                "copy": "Copiar correo",
+                "copied": "¡Hey! Correo copiado",
+                "copyError": "No se pudo copiar. Mi correo es:"
+            }
+        }
+    },
+    "footer": {
+        "location": "CDMX, México",
+        "email": "Enviar correo",
+        "github": "Ver perfil de GitHub",
+        "linkedin": "Ver perfil de LinkedIn",
+        "cv": "Descargar CV"
+    }
+}
