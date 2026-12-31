@@ -318,6 +318,10 @@ function StatusPanel({ status }) {
   );
 }
 
+const SWIPE_MIN_DISTANCE = 50;
+// Swipes starting this close to the edge belong to the phone's back gesture.
+const SWIPE_EDGE_GUARD = 24;
+
 // Faces the cube sweeps through when going from `from` to `from + distance`.
 function facesOnPath(from, distance) {
   const step = Math.sign(distance);
@@ -340,6 +344,7 @@ export default function Home() {
   const activeIndexRef = useRef(0);
   const transitionAudioRef = useRef(null);
   const hasSyncedHashRef = useRef(false);
+  const swipeStartRef = useRef(null);
 
   const openSection = useCallback((index, updateHash = true, playSound = updateHash) => {
     const normalizedIndex = (index + faceCount) % faceCount;
@@ -431,6 +436,33 @@ export default function Home() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [openSection]);
 
+  const handleTouchStart = (event) => {
+    const { clientX: x, clientY: y } = event.touches[0];
+    const nearEdge = x < SWIPE_EDGE_GUARD || x > window.innerWidth - SWIPE_EDGE_GUARD;
+    swipeStartRef.current = event.touches.length === 1 && !nearEdge ? { x, y } : null;
+  };
+
+  const handleTouchCancel = () => {
+    swipeStartRef.current = null;
+  };
+
+  // Rotating on touchend (not touchmove) is what lets the browser play the sound.
+  const handleTouchEnd = (event) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start) return;
+
+    const { clientX, clientY } = event.changedTouches[0];
+    const deltaX = clientX - start.x;
+    const deltaY = clientY - start.y;
+    if (Math.abs(deltaX) < SWIPE_MIN_DISTANCE || Math.abs(deltaX) < Math.abs(deltaY) * 1.5) return;
+
+    openSection(activeIndexRef.current + (deltaX < 0 ? 1 : -1));
+    // Sections differ in height on phones, so start the new one from its top.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
   const faces = [
     <HeroFace t={t} cv={cv} onNavigate={openSection} key="home" />,
     <AboutFace t={t} isActive={activeIndex === 1} key="about" />,
@@ -456,7 +488,12 @@ export default function Home() {
         <button className="pause-menu__arrow pause-menu__arrow--left" onClick={() => openSection(activeIndex - 1)} aria-label={t.home.menu.previous}>
           <span className="pause-menu__arrow-key">Z</span>
         </button>
-        <div className="pause-menu__viewport">
+        <div
+          className="pause-menu__viewport"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchCancel}
+        >
           <div className="pause-menu__stage" ref={stageRef}>
             <div
               className="pause-menu__cube"

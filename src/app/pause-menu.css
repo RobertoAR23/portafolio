@@ -1509,3 +1509,8 @@
     align-content: start;
   }
 }
+
+/* Horizontal swipes rotate the menu; scrolling and pinch zoom stay native. */
+.pause-menu__viewport {
+  touch-action: pan-y pinch-zoom;
+}

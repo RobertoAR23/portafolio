@@ -13,10 +13,10 @@ Portafolio personal de desarrollo full stack, inspirado en el menú de pausa de 
 
 ### Controles
 
-| Tecla | Acción |
+| Tecla o gesto | Acción |
 | --- | --- |
-| `Z` o `←` | Sección anterior |
-| `R` o `→` | Sección siguiente |
+| `Z`, `←` o deslizar a la derecha | Sección anterior |
+| `R`, `→` o deslizar a la izquierda | Sección siguiente |
 
 ## Tecnologías
 
