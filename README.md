@@ -9,7 +9,7 @@ Portafolio personal de desarrollo full stack, inspirado en el menú de pausa de 
 - **Español e inglés**.
 - **Tema claro y oscuro**, con la preferencia guardada en el navegador.
 - **Mapa de ubicación** con Google Maps y un mapa SVG de respaldo si no hay clave o falla la carga.
-- **CV descargable** y contacto por correo, GitHub y LinkedIn.
+- **CV descargable** en español o inglés, según el idioma activo, y contacto por correo, GitHub y LinkedIn.
 
 ### Controles
 

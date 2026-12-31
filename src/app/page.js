@@ -3,7 +3,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLang } from "../context/LangContext";
 import { getTranslations } from "../lib/i18n";
-import { contact } from "../lib/contact";
+import { contact, getCv } from "../lib/contact";
 import LocationMap from "../components/LocationMap";
 import Image from "next/image";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
@@ -91,7 +91,7 @@ const faceCount = sectionIds.length;
  * Each face is memoized: rotating the cube only changes the wrapper classes,
  * so React only re-renders the ones whose props change.
  */
-const HeroFace = memo(function HeroFace({ t, onNavigate }) {
+const HeroFace = memo(function HeroFace({ t, cv, onNavigate }) {
   return (
     <section className="hero-section" aria-labelledby="hero-title">
       <div className="hero-copy">
@@ -110,7 +110,7 @@ const HeroFace = memo(function HeroFace({ t, onNavigate }) {
         </div>
         <p className="hero-description">{t.home.desc}</p>
         <div className="hero-actions" aria-label={t.home.hero.actionsLabel}>
-          <a className="quest-button primary" href={contact.cv} download={contact.cvFileName}>
+          <a className="quest-button primary" href={cv.href} download={cv.fileName}>
             {t.home.hero.primaryAction}
           </a>
           <button className="quest-button" onClick={() => onNavigate(3)}>
@@ -224,10 +224,10 @@ const ProjectsFace = memo(function ProjectsFace({ t }) {
   );
 });
 
-const ContactFace = memo(function ContactFace({ t }) {
+const ContactFace = memo(function ContactFace({ t, cv }) {
   const c = t.home.contact;
   const cards = [
-    { key: "cv", Icon: DescriptionOutlinedIcon, href: contact.cv, download: contact.cvFileName, ...c.cv },
+    { key: "cv", Icon: DescriptionOutlinedIcon, href: cv.href, download: cv.fileName, ...c.cv },
     { key: "email", Icon: EmailIcon, href: `mailto:${contact.email}`, value: contact.email, ...c.email },
     { key: "github", Icon: GitHubIcon, href: contact.github, value: contact.githubHandle, external: true, ...c.github },
     { key: "linkedin", Icon: LinkedInIcon, href: contact.linkedin, value: "Roberto Arregui Rosas", external: true, ...c.linkedin },
@@ -331,6 +331,7 @@ function facesOnPath(from, distance) {
 export default function Home() {
   const { lang } = useLang();
   const t = getTranslations(lang);
+  const cv = getCv(lang);
   const [activeIndex, setActiveIndex] = useState(0);
   const [rotationStep, setRotationStep] = useState(0);
   // Only faces that can be on screen get painted; the rest stay hidden.
@@ -431,10 +432,10 @@ export default function Home() {
   }, [openSection]);
 
   const faces = [
-    <HeroFace t={t} onNavigate={openSection} key="home" />,
+    <HeroFace t={t} cv={cv} onNavigate={openSection} key="home" />,
     <AboutFace t={t} isActive={activeIndex === 1} key="about" />,
     <ProjectsFace t={t} key="projects" />,
-    <ContactFace t={t} key="contact" />,
+    <ContactFace t={t} cv={cv} key="contact" />,
   ];
 
   const sectionLabels = [t.header.home, t.header.about, t.header.projects, t.header.contact];

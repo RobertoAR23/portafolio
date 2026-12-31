@@ -8,14 +8,15 @@ import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import PortfolioTooltip from "./PortfolioTooltip";
 import { useLang } from "../context/LangContext";
 import { getTranslations } from "../lib/i18n";
-import { contact } from "../lib/contact";
+import { contact, getCv } from "../lib/contact";
 
 export default function Footer() {
   const { lang } = useLang();
   const t = getTranslations(lang).footer;
+  const cv = getCv(lang);
 
   const links = [
-    { key: "cv", href: contact.cv, download: contact.cvFileName, Icon: DescriptionOutlinedIcon, text: "CV", label: t.cv },
+    { key: "cv", href: cv.href, download: cv.fileName, Icon: DescriptionOutlinedIcon, text: "CV", label: t.cv },
     { key: "email", href: `mailto:${contact.email}`, Icon: EmailIcon, text: "Gmail", label: t.email },
     { key: "github", href: contact.github, Icon: GitHubIcon, text: "GitHub", label: t.github, external: true },
     { key: "linkedin", href: contact.linkedin, Icon: LinkedInIcon, text: "LinkedIn", label: t.linkedin, external: true },
