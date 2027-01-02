@@ -1186,7 +1186,7 @@
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1099px) {
   .contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1497,16 +1497,33 @@
  * Stacked layouts: hidden faces give up their height, so a short section
  * isn't stretched to match the tallest one.
  */
-@media (max-width: 820px) {
+@media (max-width: 1099px) {
   .pause-menu__face.is-culled {
     height: 0;
     min-height: 0;
     padding-block: 0;
     overflow: hidden;
   }
+}
 
+@media (max-width: 820px) {
   .pause-menu__face > .hero-section {
     align-content: start;
+  }
+}
+
+/* Phones in landscape: no minimum height, so the content shows up right away. */
+@media (max-width: 1099px) and (max-height: 500px) {
+  .pause-menu__face > .hero-section,
+  .pause-menu__face > .portfolio-section {
+    min-height: 0;
+  }
+}
+
+/* Keeps the email on one line while the contact cards sit four in a row. */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .contact-card .contact-value {
+    font-size: 0.74rem;
   }
 }
 
